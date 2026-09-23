@@ -39,7 +39,7 @@ const Login = () => {
             });
             if (res.data.success) {
                 dispatch(setUser(res.data.user));
-                navigate("/");
+                navigate(res.data.user.role === 'recruiter' ? "/admin/companies" : "/");
                 toast.success(res.data.message);
             }
         } catch (error) {
